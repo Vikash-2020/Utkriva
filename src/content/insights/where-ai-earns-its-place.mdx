@@ -1,0 +1,36 @@
+export const meta = {
+  title: "Where AI earns its place in an early product",
+  description: "We have worked on frontier model programmes. Here is how we decide whether a startup's product should use AI at all.",
+  date: "2026-12-02",
+  readingTime: "6 min",
+  tag: "AI",
+};
+
+Almost every brief we receive now has "AI" somewhere in it. Sometimes it is the whole point of the product. Sometimes it is a sticker on the box. Having spent more than a year and a half on frontier model programmes, our view is simple: **AI should do a job a person would otherwise do slowly**, and you should be able to prove that it does it well.
+
+## Three questions before we add AI
+
+**1. Is there a slow, repeated human task?** Reading long documents, summarising videos, finding the right answer in a knowledge base, routing tickets. If the task is rare or already fast, AI adds cost and risk without much benefit.
+
+**2. Can a wrong answer be caught?** AI makes mistakes. Products that show their sources, as DocuSense does with cited answers, let users check. Products that act silently on AI output need much stronger guardrails.
+
+**3. Can we measure "better"?** If we cannot build a small evaluation set from real examples, we cannot tell whether a change improved anything. That is the same discipline model teams use, and it works just as well at startup scale.
+
+## Patterns that work early
+
+- **Search and answers over your own data.** Retrieval-augmented generation turns documents, policies and notes into something people can ask questions of.
+- **Summarisation.** Long inputs, short outputs, and a human who reads the result.
+- **Extraction and classification.** Pulling structured fields out of messy text: invoices, forms, emails.
+- **Agents with narrow tools.** An agent that can call two or three well-defined APIs is useful. One that can do anything is a liability.
+
+## Patterns to be careful with
+
+- AI as the *only* interface, when a button would be faster.
+- Generated content published without review.
+- Features whose cost per use grows faster than the revenue per user.
+
+## Keep it boring underneath
+
+The best AI features feel like ordinary product features: fast, predictable and easy to undo. Behind them sit choices users never see: which model, how much context, what to cache, when to fall back. Getting those choices right is engineering, not magic.
+
+If you are deciding whether your product needs AI, [tell us about it](/contact?type=ai-apps-agents). Sometimes our honest answer is "not yet", and that saves you money.

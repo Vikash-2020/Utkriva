@@ -1,69 +1,94 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { PageTransition } from "@/components/layout/PageTransition";
+import { Hero } from "@/components/sections/home/Hero";
+import { SketchToSystem } from "@/components/sections/home/SketchToSystem";
+import { Shipped } from "@/components/sections/home/Shipped";
+import { Manifesto } from "@/components/sections/home/Manifesto";
+import { ServicesStack } from "@/components/sections/ServicesStack";
+import { WorkShelf } from "@/components/sections/WorkShelf";
+import { NightAI } from "@/components/sections/NightAI";
+import { Packages } from "@/components/sections/Packages";
+import { Method } from "@/components/sections/Method";
+import { ClosingCTA } from "@/components/sections/ClosingCTA";
+import { ChapterLabel } from "@/components/ui/Chapter";
+import { SplitReveal } from "@/components/motion/SplitReveal";
+import { Button } from "@/components/ui/Button";
+import { startupReasons } from "@/content/studio";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <PageTransition>
+      <Hero />
+      <SketchToSystem />
+      <Shipped />
+      <Manifesto />
+
+      <section className="chapter bg-paper" aria-labelledby="build-title">
+        <div className="wrap">
+          <div className="mb-16 grid gap-8 md:grid-cols-2 md:items-end">
+            <div>
+              <ChapterLabel n="04">What we build</ChapterLabel>
+              <SplitReveal id="build-title" className="display h-lg mt-6 max-w-[11ch]">
+                The whole product, <span className="em">AI</span> included.
+              </SplitReveal>
+            </div>
+            <p className="lede md:justify-self-end">
+              One team for the app, the website, the internal tools, the data and the AI, so nothing gets lost between vendors.
+            </p>
+          </div>
+          <ServicesStack />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <WorkShelf
+        heading={
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <ChapterLabel n="05">The shelf</ChapterLabel>
+              <h2 className="display h-lg-fit mt-6 max-w-[14ch] lg:mt-[clamp(0.75rem,2.5vh,1.5rem)]">
+                Built because it <span className="em">should</span> exist.
+              </h2>
+            </div>
+            <p className="max-w-sm text-ink-soft">Products first, contracts second. Each one started as something we wanted to exist.</p>
+          </div>
+        }
+      />
+
+      <NightAI n="06" />
+
+      <section className="chapter paper-deep" aria-labelledby="startups-title">
+        <div className="wrap">
+          <div className="mb-16 grid gap-10 lg:grid-cols-2 lg:items-end">
+            <div>
+              <ChapterLabel n="07">Built for startups</ChapterLabel>
+              <SplitReveal id="startups-title" className="display h-lg mt-6 max-w-[12ch]">
+                Senior engineering, <span className="em">startup</span> pricing.
+              </SplitReveal>
+            </div>
+            <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              {startupReasons.slice(0, 4).map((r) => (
+                <li key={r.title} className="border-t border-line pt-4">
+                  <p className="font-semibold">{r.title}</p>
+                  <p className="mt-1 text-sm text-ink-soft">{r.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Packages />
+          <div className="mt-12 flex justify-center">
+            <Button href="/startups" variant="ghost">
+              Everything for startups
+            </Button>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <Method n="08" />
+      <ClosingCTA />
+    </PageTransition>
   );
 }
